@@ -1,39 +1,43 @@
-{% set name = "pip-api" %}
-{% set version = "0.0.34" %}
+schema_version: 1
 
+context:
+  version: "0.0.35"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: pip-api
+  version: ${{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
-  sha256: 9b75e958f14c5a2614bae415f2adf7eeb54d50a2cfbe7e24fd4826471bac3625
+  url: https://files.pythonhosted.org/packages/source/p/pip-api/pip_api-${{ version }}.tar.gz
+  sha256: 14dea05d7b3b68f4c7582213e3ae8932bbba8e1f754bf06b95263d5fa6ab4363
 
 build:
   number: 0
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
+  script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
     - pip
-    - python >=3.6
+    - python ${{ python_min }}.*
+    - setuptools
+    - wheel
   run:
     - pip
-    - python >=3.6
+    - python >=${{ python_min }}
 
-test:
-  imports:
-    - pip_api
-    - pip_api._vendor
-  commands:
-    - pip check
-  requires:
-    - pip
+tests:
+  - python:
+      imports:
+        - pip_api
+        - pip_api._vendor
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - '*'
 
 about:
-  home: http://github.com/di/pip-api
+  homepage: https://github.com/di/pip-api
   summary: An unofficial, importable pip API
   license: Apache-2.0
   license_file: LICENSE
@@ -47,8 +51,8 @@ about:
 
     This project attempts to provide an importable `pip` API, which is _fully
     compliant_ with the recommended method of using `pip` from your program.
-  doc_url: http://github.com/di/pip-api
-  dev_url: http://github.com/di/pip-api
+  documentation: https://github.com/di/pip-api
+  repository: https://github.com/di/pip-api
 
 extra:
   recipe-maintainers:
