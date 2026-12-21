@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.0.34"
+  version: "0.0.35"
 
 package:
   name: pip-api
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/pip-api/pip_api-${{ version }}.tar.gz
-  sha256: 9b75e958f14c5a2614bae415f2adf7eeb54d50a2cfbe7e24fd4826471bac3625
+  sha256: 14dea05d7b3b68f4c7582213e3ae8932bbba8e1f754bf06b95263d5fa6ab4363
 
 build:
   number: 0
@@ -20,6 +20,8 @@ requirements:
   host:
     - pip
     - python ${{ python_min }}.*
+    - setuptools
+    - wheel
   run:
     - pip
     - python >=${{ python_min }}
